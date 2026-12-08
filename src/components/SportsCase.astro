@@ -1,0 +1,79 @@
+---
+const media = '/4sports-case';
+const products = [
+  { name: '4Sports', type: 'Portada de la plataforma', logo: '4sports-aleacion-transparente.svg', url: 'https://4sports.4volei.cl', variant: 'hub', description: 'Reúne ambos deportes lado a lado, con sus logos, fotos y accesos directos. Su firma metálica Aleación convive con el naranja de 4Volei y el violeta de 4Basket.' },
+  { name: '4Volei', type: 'Vóleibol amateur', logo: 'logo-4volei.png', url: 'https://4volei.cl', variant: 'volei', description: 'Permite seguir torneos, fixtures, resultados, tablas de posiciones y equipos. Mantiene el logo naranja oficial.' },
+  { name: '4Basket', type: 'Básquetbol amateur', logo: '4basket-cromo-firma.webp', url: 'https://4basket.4volei.cl', variant: 'basket', description: 'Permite organizar torneos, publicar fixtures y registrar resultados cuarto a cuarto. Usa la firma graffiti de Cromo, carbón, plata y violeta.' },
+];
+
+const mobile = [
+  { file: '4basket-movil', title: 'Portada', height: 902, alt: 'Portada móvil de 4Basket con la firma cromada sobre una jugada y el estado vacío de En la cancha.' },
+  { file: '4basket-login-movil', title: 'Inicio de sesión', height: 820, alt: 'Inicio de sesión móvil de 4Basket con la firma Cromo, botón de Google y campos de correo y contraseña.' },
+  { file: '4basket-register-movil', title: 'Registro', height: 1176, alt: 'Registro móvil de 4Basket con el mismo encabezado Cromo y opciones para crear una cuenta con Google o correo.' },
+];
+---
+
+<article class="sports-case" id="4sports" aria-labelledby="sports-title">
+  <div class="case-cover">
+    <div class="case-copy">
+      <p class="eyebrow accent">Caso principal</p>
+      <h2 class="display" id="sports-title">4Sports</h2>
+      <p class="case-lead">Una plataforma para dos deportes.</p>
+      <p>4Sports reúne productos para el deporte amateur chileno. 4Volei y 4Basket comparten un monorepo y servicios de plataforma, con un dominio, una identidad y una experiencia propios para cada deporte.</p>
+      <a class="action action-light" href="https://4sports.4volei.cl">Visitar 4Sports <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="hub-capture">
+      <a href={`${media}/4sports-marcas-escritorio.webp`} aria-label="Ver captura ampliada de la portada de 4Sports">
+        <img src={`${media}/4sports-marcas-escritorio.webp`} width="1440" height="1181" alt="Portada de 4Sports en escritorio con las tarjetas de 4Volei y 4Basket lado a lado y las herramientas para clubes debajo." />
+      </a>
+      <figcaption>Portada de 4Sports · captura local</figcaption>
+    </figure>
+  </div>
+
+  <div class="product-grid">
+    {products.map(({ name, type, logo, url, variant, description }) => (
+      <section class:list={['product', `product-${variant}`]} aria-label={name}>
+        <div class="product-logo"><img src={`${media}/${logo}`} alt={name} loading="lazy" /></div>
+        <h3>{type}</h3>
+        <p>{description}</p>
+        <a class="text-link" href={url}>Visitar {name} <span aria-hidden="true">↗</span></a>
+      </section>
+    ))}
+  </div>
+
+  <section class="decisions" aria-labelledby="decisions-title">
+    <div>
+      <h3 class="display section-title" id="decisions-title">Decisiones técnicas</h3>
+      <p class="stack">pnpm · Turborepo · Next.js · React · TypeScript · Supabase · Drizzle</p>
+    </div>
+    <div class="decision-list">
+      <div>
+        <h4>El dominio define el deporte</h4>
+        <p>El proxy consulta el registro de marcas y pasa el deporte a la app en la cabecera <code>x-deporte</code>. Por ejemplo, en <code>4basket.4volei.cl</code> la consulta de partidos en Supabase filtra por <code>basquet</code> y trae solo encuentros publicados y verificados.</p>
+        <p>La portada prioriza el próximo partido y, si no hay uno, muestra el último resultado cargado. Tiene un estado de carga mientras consulta y un estado vacío cuando no hay partidos para mostrar.</p>
+      </div>
+      <div>
+        <h4>Identidad propia, flujos compartidos</h4>
+        <p>La marca resuelta por dominio define la firma y los colores de la navegación. En 4Basket llevé Cromo a la portada, <code>/login</code> y <code>/register</code> con la firma cromada, la foto tramada y los controles violetas.</p>
+        <p>Las dos rutas de acceso usan el mismo componente <code>AccessScreen</code>. Para básquetbol, este agrega la gráfica de Cromo alrededor de los formularios compartidos. El acceso con correo o Google sigue usando Supabase Auth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-gallery" aria-labelledby="gallery-title">
+    <div class="section-heading">
+      <h3 class="display section-title" id="gallery-title">4Basket en móvil</h3>
+      <p class="eyebrow">Capturas locales</p>
+    </div>
+    <div class="gallery-grid">
+      {mobile.map(({ file, title, height, alt }) => (
+        <figure>
+          <a href={`${media}/${file}.webp`} aria-label={`Ver captura ampliada de 4Basket · ${title}`}>
+            <img src={`${media}/${file}.webp`} width="390" height={height} alt={alt} loading="lazy" />
+          </a>
+          <figcaption>{title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</article>
