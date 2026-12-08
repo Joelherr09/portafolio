@@ -234,6 +234,7 @@ figcaption { margin-top: .8rem; color: var(--muted); }
 .project-group + .project-group { margin-top: var(--section-space); }
 .project-group > h2 { margin-bottom: 1.4rem; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+.project-grid:has(.project-demo[open]) { align-items: start; }
 .project { border: 1px solid var(--rule); background: #211c1d; }
 .project > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .project-copy { padding: clamp(1rem, 3vw, 2rem); }
@@ -241,6 +242,13 @@ figcaption { margin-top: .8rem; color: var(--muted); }
 .project-copy > p:not(.eyebrow) { color: var(--muted); }
 .project h3 { margin-block: .55rem .75rem; font-size: clamp(2rem, 4vw, 3.25rem); }
 .project-links { margin-top: .7rem; }
+.project-features { margin: .75rem 0 0; padding-inline-start: 1.25rem; color: var(--muted); }
+.project-features li + li { margin-top: .3rem; }
+.project-features li::marker { color: var(--gold); }
+.project-demo { margin-top: 1rem; border-top: 1px solid var(--rule); }
+.project-demo summary { width: fit-content; padding-block: .75rem; color: var(--gold); cursor: pointer; font-size: .9rem; font-weight: 750; }
+.project-demo p { margin-bottom: .9rem; color: var(--muted); font-size: .9rem; }
+.project-demo video { display: block; width: min(100%, 17rem); height: auto; margin-inline: auto; background: var(--ink); }
 
 .lab {
   display: flex;
